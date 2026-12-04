@@ -25,6 +25,7 @@
     ellipse: [cx,cy,rx,ry] giới hạn thêm theo hình elip (vd. nón tròn)
     close : bán kính đóng lỗ (mũi móc tối), mặc định 3
     minus : danh sách id vùng khác sẽ bị trừ ra khỏi vùng này
+    within: [id, R] chỉ giữ phần nằm trong vùng id (sau khi đóng lỗ bán kính R), vd. sọc lông nằm trong thân
     extra : danh sách cấu hình phụ (cùng tham số như trên) được gộp thêm vào vùng này, vd. quai túi
 -->
 <style>
@@ -66,6 +67,13 @@ const MASK_CONFIG = {
   'len-09-tui-meo-cam': [
     { id: 'body', mode: 'flood', seeds: [[316,210],[589,189],[300,330],[640,330]], tol: 12, rect: [220,70,780,420], minus: ['face'] },
     { id: 'face', mode: 'flood', seeds: [[421,295],[380,330],[460,330]], tol: 10, lw: 0.6, rect: [280,170,560,400] },
+  ],
+  // Ví mèo bụng bự (HM-POUCH-CAT-06): vải kem thân + tay + đầu, sọc lông nâu xám + đuôi.
+  'len-08-tui-meo-kem': [
+    { id: 'body', mode: 'flood', seeds: [[420,500],[400,300],[330,560],[560,560],[690,320],[600,650],[440,250],[380,640],[250,480]], tol: 13, lw: 1, rect: [170,40,760,740], minus: ['stripes'],
+      extra: [{ mode: 'flood', seeds: [[330,330],[320,430],[250,440],[300,280],[600,420],[560,440],[620,380],[540,410]], tol: 11, lw: 1, rect: [200,220,660,480] }] }, // hai tay bị đổ bóng
+    { id: 'stripes', mode: 'global', seeds: [[268,312],[275,360],[290,405],[600,345],[325,155],[525,125]], tol: 16, lw: 1, rect: [170,40,760,760], within: ['body', 30],
+      extra: [{ mode: 'flood', seeds: [[160,690],[270,680],[235,690],[130,695]], tol: 13, lw: 0.6, rect: [100,630,365,738] }] }, // đuôi
   ],
   'len-02-set-mu-tui-vang': [
     { id: 'hat', mode: 'flood', seeds: [[358,210],[300,300],[440,300],[354,200],[474,316],[250,330]], tol: 18, rect: [180,120,520,450], ellipse: [354,290,162,156] },
@@ -136,10 +144,13 @@ function build(name){
     for (let p=0,q=0;p<d.length;p+=4,q+=3){ const l=rgb2lab(d[p],d[p+1],d[p+2]); lab[q]=l[0]; lab[q+1]=l[1]; lab[q+2]=l[2]; }
     const t0 = performance.now();
     const hardById = {};
-    for (const z of MASK_CONFIG[name]) {
-      const m = buildZone(z);
-      for (const ex of (z.extra||[])) { const e = buildZone(ex); for (let i=0;i<W*H;i++) if (e[i]) m[i]=1; }
-      hardById[z.id] = m;
+    for (const z of MASK_CONFIG[name]) hardById[z.id] = buildZone(z);
+    for (const z of MASK_CONFIG[name]) if (z.within) { // giữ phần nằm trong vùng khác (đã đóng lỗ bán kính R)
+      const [wid, R] = z.within, a = hardById[z.id], b = morph(morph(hardById[wid], R, true), R, false);
+      for (let i=0;i<W*H;i++) if(!b[i]) a[i]=0;
+    }
+    for (const z of MASK_CONFIG[name]) for (const ex of (z.extra||[])) { // extra gộp sau within
+      const m = hardById[z.id], e = buildZone(ex); for (let i=0;i<W*H;i++) if (e[i]) m[i]=1;
     }
     for (const z of MASK_CONFIG[name]) for (const o of (z.minus||[])) { const a=hardById[z.id], b=hardById[o]; for(let i=0;i<W*H;i++) if(b[i]) a[i]=0; }
     masks = MASK_CONFIG[name].map(z => blur(hardById[z.id], 2));

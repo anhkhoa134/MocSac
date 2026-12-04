@@ -626,8 +626,9 @@ function saveCurrencyToStorage() {
                 zones: [{ vi: 'Sợi nền & quai', en: 'Base yarn & strap' }, { vi: 'Cánh hoa', en: 'Petals' }]
             },
             'HM-POUCH-CAT-06': {
-                photo: 'img/products/len-09-tui-meo-cam.jpg', mask: 'img/masks/len-09-tui-meo-cam.png', patch: [650, 330, 44],
-                zones: [{ vi: 'Thân ví', en: 'Pouch body' }, { vi: 'Mặt mèo', en: 'Cat face' }]
+                // LEN-08: ví mèo bụng bự (ảnh & mask khớp mã ảnh trong bảng giá)
+                photo: 'img/products/len-08-tui-meo-kem.jpg', mask: 'img/masks/len-08-tui-meo-kem.png', patch: [445, 585, 46],
+                zones: [{ vi: 'Vải thân', en: 'Body fabric' }, { vi: 'Sọc lông & đuôi', en: 'Tabby stripes & tail' }]
             },
             'HM-SET-YELLOW-07': {
                 photo: 'img/products/len-02-set-mu-tui-vang.jpg', mask: 'img/masks/len-02-set-mu-tui-vang.png', patch: [379, 610, 64],
@@ -716,10 +717,9 @@ function saveCurrencyToStorage() {
             },
             'HM-POUCH-CAT-06': {
                 scale: 0.75,
-                hang: [{ id: 'zip-left', vi: 'Khoá kéo trái', en: 'Zip left', p: [0.33, 0.15] },
-                       { id: 'zip-right', vi: 'Khoá kéo phải', en: 'Zip right', p: [0.71, 0.15] }],
-                front: [[0.37, 0.22], [0.69, 0.22], [0.68, 0.47], [0.37, 0.47]],
-                spots: [[0.41, 0.25], [0.64, 0.25], [0.41, 0.44], [0.65, 0.44]] // bốn góc, chừa mặt mèo
+                hang: [{ id: 'zip-pull', vi: 'Đầu khoá kéo', en: 'Zip pull', p: [0.29, 0.25] }],
+                front: [[0.30, 0.57], [0.66, 0.57], [0.70, 0.79], [0.60, 0.86], [0.38, 0.86], [0.30, 0.80]],
+                spots: [[0.37, 0.62], [0.63, 0.62], [0.40, 0.81], [0.62, 0.80]] // bụng mèo, chừa ô ảnh thú cưng ở giữa
             },
             'HM-SET-YELLOW-07': {
                 scale: 0.85,
