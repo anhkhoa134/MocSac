@@ -180,34 +180,8 @@
                     </div>
                 </div>
 
-                <!-- DROPDOWN 2: ĐẶT LÀM RIÊNG -->
-                <div class="relative group py-2">
-                    <a href="custom-order.html" class="px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5 hover:bg-stone-200/60 text-stone-700" data-i18n="navCustom">
-                        <span>Đặt Làm Riêng</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-stone-400 group-hover:text-slateart group-hover:rotate-180 transition-transform duration-200"></i>
-                    </a>
-                    <!-- Submenu Dropdown Panel -->
-                    <div class="absolute left-0 top-full pt-1 w-72 sm:w-80 z-50 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 pointer-events-none group-hover:pointer-events-auto">
-                        <div class="bg-white rounded-2xl shadow-2xl border border-stone-200/90 p-2 overflow-hidden ring-1 ring-black/5">
-                            <!-- Dòng 1: Đặt Đồ Thêu & Len -->
-                            <a href="custom-order.html?type=handmade" onclick="if(document.getElementById('custService')) { document.getElementById('custService').value = 'crochet_bag'; document.getElementById('customOrderForm').scrollIntoView({behavior: 'smooth'}); }" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-linen transition-colors group/item">
-                                <span class="w-10 h-10 rounded-xl bg-blossom/15 text-slateart flex items-center justify-center text-lg shrink-0 group-hover/item:bg-terracotta group-hover/item:text-white transition-colors shadow-2xs">
-                                    🧶
-                                </span>
-                                <div>
-                                    <div class="font-extrabold text-sm text-slateart group-hover/item:text-terracotta transition-colors">Đặt Đồ Thêu & Len</div>
-                                    <div class="text-[11px] text-stone-500 font-normal mt-0.5 leading-snug">Khâu theo ảnh mèo cưng, móc phối màu riêng</div>
-                                </div>
-                            </a>
-                            <div class="mt-1 pt-2 border-t border-stone-100">
-                                <a href="custom-order.html" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 hover:text-terracotta hover:bg-stone-50 transition-colors">
-                                    <span>Quy trình 4 bước đặt làm riêng</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <!-- ĐẶT LÀM RIÊNG: mở modal form (đã bỏ dropdown & trang đặt làm riêng riêng lẻ) -->
+                <a href="#dat-lam-rieng" onclick="event.preventDefault(); openCustomOrderModal()" class="px-3.5 py-2 rounded-xl transition-colors hover:bg-stone-200/60 text-stone-700" data-i18n="navCustom">Đặt Làm Riêng</a>
             </nav>
 
             <!-- Right Utilities: Upload Photo, Language, Currency, Cart -->
@@ -260,7 +234,7 @@
                     <i class="fa-solid fa-sliders text-blossom"></i>
                     <span>Phối Màu 3D</span>
                 </button>
-                <a href="custom-order.html" class="col-span-2 flex items-center justify-between p-2.5 rounded-xl text-xs font-bold bg-slateart text-white shadow-xs">
+                <a href="#dat-lam-rieng" onclick="event.preventDefault(); openCustomOrderModal()" class="col-span-2 flex items-center justify-between p-2.5 rounded-xl text-xs font-bold bg-slateart text-white shadow-xs">
                     <span class="flex items-center gap-2">
                         <i class="fa-solid fa-wand-magic-sparkles text-ochre"></i>
                         <span>Đặt Làm Riêng Theo Yêu Cầu</span>
@@ -349,7 +323,7 @@
                     Tụi mình nhận khâu ví mèo theo ảnh thú cưng thật, móc túi len theo màu bạn chọn, hoặc làm bé búp bê vải mang màu tóc, màu váy riêng.
                 </p>
             </div>
-            <a href="custom-order.html" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-terracotta hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shrink-0 shadow-lg transition-all flex items-center justify-center gap-2">
+            <a href="#dat-lam-rieng" onclick="event.preventDefault(); openCustomOrderModal()" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-terracotta hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shrink-0 shadow-lg transition-all flex items-center justify-center gap-2">
                 <span>Gửi Yêu Cầu May Đo</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
@@ -453,13 +427,13 @@
                 </div>
                 <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-stone-400">
                     <li>
-                        <a href="custom-order.html?type=handmade" class="hover:text-white transition-colors flex items-center gap-1.5">
+                        <a href="#dat-lam-rieng" onclick="event.preventDefault(); openCustomOrderModal('pet_pouch')" class="hover:text-white transition-colors flex items-center gap-1.5">
                             <i class="fa-solid fa-paw text-[10px] text-terracotta"></i>
                             <span>Ví thú cưng</span>
                         </a>
                     </li>
                     <li>
-                        <a href="custom-order.html?type=doll" class="hover:text-white transition-colors flex items-center gap-1.5">
+                        <a href="#dat-lam-rieng" onclick="event.preventDefault(); openCustomOrderModal('doll')" class="hover:text-white transition-colors flex items-center gap-1.5">
                             <i class="fa-solid fa-heart text-[10px] text-blossom"></i>
                             <span>Búp bê theo yêu cầu</span>
                         </a>
@@ -471,7 +445,7 @@
                         </button>
                     </li>
                     <li>
-                        <a href="custom-order.html" class="hover:text-white transition-colors flex items-center gap-1.5">
+                        <a href="#dat-lam-rieng" onclick="event.preventDefault(); openCustomOrderModal('gift')" class="hover:text-white transition-colors flex items-center gap-1.5">
                             <i class="fa-solid fa-gift text-[10px] text-terracotta"></i>
                             <span>Quà tặng tân gia</span>
                         </a>

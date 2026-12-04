@@ -95,6 +95,22 @@ function saveCurrencyToStorage() {
                 formSpaceLabel: "Ghi chú nhanh (Màu sắc / Kích thước)",
                 formNoteLabel: "Ý tưởng của bạn hoặc mã sản phẩm cần tư vấn *",
                 formSubmitBtn: "Gửi Yêu Cầu Ngay",
+                coModalBadge: "QUY TRÌNH 4 BƯỚC ĐƠN GIẢN",
+                coModalTitle: "Đặt Làm Riêng Theo Yêu Cầu",
+                coModalLead: "Gửi ảnh bé cưng hoặc ý tưởng của bạn – nghệ nhân phác thảo và báo giá trong 2 giờ.",
+                coStep1Title: "Gửi yêu cầu & ảnh mẫu",
+                coStep1Desc: "Điền form bên cạnh hoặc nhắn trực tiếp qua Zalo / Hotline.",
+                coStep2Title: "Tư vấn & phác thảo trong 2 giờ",
+                coStep2Desc: "Nghệ nhân gửi phối màu và báo giá chính xác.",
+                coStep3Title: "Chế tác thủ công độc bản",
+                coStep3Desc: "Từng mũi móc len, từng đường khâu vải hoàn thiện tỉ mỉ.",
+                coStep4Title: "Đóng gói & bàn giao",
+                coStep4Desc: "Đóng gói cẩn thận, miễn phí vận chuyển toàn quốc.",
+                coHotlineLabel: "Hotline/Zalo nghệ nhân:",
+                coFormTitle: "Kể cho tụi mình nghe ý tưởng của bạn",
+                coSpecsLabel: "Kích thước & màu sắc mong muốn",
+                coNoteLabel: "Mô tả chi tiết ý tưởng của bạn *",
+                coSubmitBtn: "Gửi Yêu Cầu Tới Nghệ Nhân",
                 footerAbout: "Đồ Len, Búp Bê Vải & Thêu Tay Handmade",
                 specSize: "Kích thước:",
                 specMaterial: "Chất liệu:",
@@ -184,6 +200,22 @@ function saveCurrencyToStorage() {
                 formSpaceLabel: "Quick Note (Colors / Size)",
                 formNoteLabel: "Your Idea or Favorite Product Code *",
                 formSubmitBtn: "Send Request Now",
+                coModalBadge: "4 SIMPLE STEPS",
+                coModalTitle: "Custom Order",
+                coModalLead: "Send us your pet's photo or your idea – we'll reply with a sketch and a quote within 2 hours.",
+                coStep1Title: "Send your request & references",
+                coStep1Desc: "Fill in the form, or message us directly on Zalo / hotline.",
+                coStep2Title: "Sketch & quote within 2 hours",
+                coStep2Desc: "Our artisan replies with a color plan and an exact price.",
+                coStep3Title: "Handmade, one of a kind",
+                coStep3Desc: "Every crochet stitch and fabric seam finished by hand.",
+                coStep4Title: "Packed & delivered",
+                coStep4Desc: "Carefully packed, free shipping nationwide.",
+                coHotlineLabel: "Artisan hotline/Zalo:",
+                coFormTitle: "Tell us about your idea",
+                coSpecsLabel: "Preferred size & colors",
+                coNoteLabel: "Describe your idea in detail *",
+                coSubmitBtn: "Send to Our Artisan",
                 footerAbout: "Handmade Crochet, Cloth Dolls & Embroidery",
                 specSize: "Dimensions:",
                 specMaterial: "Material:",
@@ -932,8 +964,10 @@ function saveCurrencyToStorage() {
             }
         }
 
-        // Trang chủ nhúng bàn phối màu trực tiếp (section #xuong-do-len);
-        // catalog / custom-order vẫn dùng modal #handmadeCustomizerModal.
+        // Trang chủ: bàn phối màu (#craftStudio) nằm sẵn trong section #xuong-do-len.
+        // Các nút "Phối màu" vẫn mở modal – khối #craftStudio được chuyển vào modal
+        // (#craftStudioModalSlot) và trả về section khi đóng, nên chỉ có một bộ ID và
+        // bản phối đang làm được giữ nguyên. Catalog dùng modal có sẵn bàn phối màu bên trong.
         function getCraftInlineSection() {
             return document.getElementById('xuong-do-len');
         }
@@ -957,13 +991,15 @@ function saveCurrencyToStorage() {
             return true;
         }
 
+        function moveCraftStudio(targetId) {
+            const studio = document.getElementById('craftStudio');
+            const target = document.getElementById(targetId);
+            if (studio && target && studio.parentElement !== target) target.appendChild(studio);
+        }
+
         function openHandmadeCustomizer(productId) {
             if (!setupCraftStudio(productId)) return;
-            const inline = getCraftInlineSection();
-            if (inline) {
-                inline.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                return;
-            }
+            moveCraftStudio('craftStudioModalSlot');
             const modal = document.getElementById('handmadeCustomizerModal');
             if (modal) modal.classList.remove('hidden');
         }
@@ -971,6 +1007,7 @@ function saveCurrencyToStorage() {
         function closeHandmadeCustomizer() {
             const modal = document.getElementById('handmadeCustomizerModal');
             if (modal) modal.classList.add('hidden');
+            moveCraftStudio('craftStudioHome');
         }
 
         // Khởi tạo bàn phối màu inline khi section sắp vào khung nhìn (tránh tải ảnh mẫu ngay lúc mở trang)
@@ -1762,11 +1799,121 @@ function saveCurrencyToStorage() {
         // --- 11. CUSTOM REQUEST FORM & TOAST ---
         function submitCustomRequest(event) {
             event.preventDefault();
-            const name = document.getElementById('custName').value;
-            document.getElementById('customOrderForm').reset();
+            const form = event.target;
+            const name = form.elements.custName.value;
+            form.reset();
+            const service = form.elements.custService;
+            if (service && typeof initCustomSelect === 'function') initCustomSelect(service);
+            if (form.id === 'customOrderModalForm') closeCustomOrderModal();
             showToast(currentLang === 'vi'
                 ? `Cảm ơn ${name}! Yêu cầu đặt làm riêng đã được gửi tới nghệ nhân.`
                 : `Thank you ${name}! Your bespoke commission & art inquiry has been sent.`);
+        }
+
+        // --- 11b. MODAL ĐẶT LÀM RIÊNG (thay trang custom-order.html) ---
+        // Dựng bằng JS để trang chủ và catalog dùng chung một markup.
+        const customOrderServices = [
+            { id: 'pet_pouch', label: '🐱 Khâu ví vải / túi theo ảnh mèo cưng, thú cưng' },
+            { id: 'crochet_bag', label: '🧶 Móc túi len, nón phối màu riêng' },
+            { id: 'doll', label: '🧸 Búp bê vải / móc khóa theo màu tóc, màu váy' },
+            { id: 'gift', label: '🎁 Quà tặng Tân Gia / Khai Trương / Kỷ Niệm' }
+        ];
+
+        function ensureCustomOrderModal() {
+            if (document.getElementById('customOrderModal')) return;
+            const t = key => (i18n[currentLang] && i18n[currentLang][key]) || i18n.vi[key];
+            const step = (n, k) => `
+                <li class="flex items-start gap-2.5 sm:gap-3">
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 text-ochre font-bold flex items-center justify-center shrink-0 text-xs">${n}</span>
+                    <div>
+                        <strong class="text-white block" data-i18n="coStep${n}Title">${t(`coStep${n}Title`)}</strong>
+                        <span class="hidden sm:block" data-i18n="coStep${n}Desc">${t(`coStep${n}Desc`)}</span>
+                    </div>
+                </li>`;
+            const label = (k, extra = '') => `<label ${extra} class="block text-[11px] sm:text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 sm:mb-2" data-i18n="${k}">${t(k)}</label>`;
+            const input = 'w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-linen border border-stone-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-slateart';
+
+            const wrap = document.createElement('div');
+            wrap.innerHTML = `
+            <div id="customOrderModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto cursor-pointer" role="dialog" aria-modal="true" aria-labelledby="customOrderModalTitle">
+                <div onclick="event.stopPropagation()" class="relative bg-white w-full max-w-6xl rounded-2xl sm:rounded-3xl border border-stone-200 shadow-2xl overflow-hidden my-auto cursor-default grid grid-cols-1 lg:grid-cols-12">
+                    <button type="button" onclick="closeCustomOrderModal()" aria-label="Đóng" class="lg:hidden absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-base sm:text-lg transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <div class="lg:col-span-5 bg-slateart text-linen p-5 sm:p-10 flex flex-col justify-between gap-5 sm:gap-8">
+                        <div class="space-y-3 sm:space-y-4">
+                            <span class="inline-flex px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-ochre/20 text-ochre text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-i18n="coModalBadge">${t('coModalBadge')}</span>
+                            <h3 id="customOrderModalTitle" class="font-editorial text-xl sm:text-3xl font-extrabold text-white leading-tight pr-10 lg:pr-0" data-i18n="coModalTitle">${t('coModalTitle')}</h3>
+                            <p class="text-stone-300 text-xs sm:text-sm leading-relaxed" data-i18n="coModalLead">${t('coModalLead')}</p>
+                            <ol class="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 pt-1 sm:pt-3 text-xs sm:text-sm text-stone-300">
+                                ${[1, 2, 3, 4].map(n => step(n)).join('')}
+                            </ol>
+                        </div>
+                        <div class="pt-4 sm:pt-6 border-t border-white/10 text-[11px] sm:text-xs text-stone-400 space-y-1.5">
+                            <div><span data-i18n="coHotlineLabel">${t('coHotlineLabel')}</span> <a href="https://zalo.me/09098882026" target="_blank" rel="noopener" class="text-white font-bold text-xs sm:text-sm hover:text-ochre">0909 888 2026</a></div>
+                            <div>Email: <a href="mailto:contact@mocvasac.vn" class="text-white font-bold hover:text-ochre">contact@mocvasac.vn</a></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-5 sm:p-10 relative">
+                        <button type="button" onclick="closeCustomOrderModal()" aria-label="Đóng" class="hidden lg:flex absolute top-4 right-4 w-10 h-10 rounded-full bg-rawcanvas hover:bg-stone-300 items-center justify-center text-slateart text-lg transition-colors">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <h4 class="text-base sm:text-xl font-extrabold text-slateart mb-4 sm:mb-6 lg:pr-12" data-i18n="coFormTitle">${t('coFormTitle')}</h4>
+                        <form id="customOrderModalForm" onsubmit="submitCustomRequest(event)" class="space-y-3 sm:space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                                <div>
+                                    ${label('formNameLabel', 'for="coName"')}
+                                    <input id="coName" name="custName" required type="text" autocomplete="name" placeholder="VD: Chị Minh Trang" class="${input}">
+                                </div>
+                                <div>
+                                    ${label('formContactLabel', 'for="coContact"')}
+                                    <input id="coContact" name="custContact" required type="tel" autocomplete="tel" placeholder="VD: 0909 123 456" class="${input}">
+                                </div>
+                            </div>
+                            <div>
+                                ${label('formServiceLabel', 'for="coService"')}
+                                <select id="coService" name="custService" class="${input}">
+                                    ${customOrderServices.map(o => `<option value="${o.id}">${o.label}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                ${label('coSpecsLabel', 'for="coSpecs"')}
+                                <input id="coSpecs" name="custSpecs" type="text" placeholder="VD: Túi ngang 24cm quai hồng, hoặc búp bê tóc nâu váy hồng..." class="${input}">
+                            </div>
+                            <div>
+                                ${label('coNoteLabel', 'for="coNote"')}
+                                <textarea id="coNote" name="custNote" required rows="4" placeholder="Mô tả bé mèo của bạn (màu lông, mắt), hoặc gửi mã sản phẩm trên web mà bạn muốn tùy biến lại..." class="${input} font-normal"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-8 sm:px-10 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-terracotta hover:bg-slateart text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="coSubmitBtn">${t('coSubmitBtn')}</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>`;
+            document.body.appendChild(wrap.firstElementChild);
+        }
+
+        function openCustomOrderModal(serviceId) {
+            ensureCustomOrderModal();
+            const modal = document.getElementById('customOrderModal');
+            const select = document.getElementById('coService');
+            if (serviceId && select && customOrderServices.some(o => o.id === serviceId)) {
+                select.value = serviceId;
+                if (typeof initCustomSelect === 'function') initCustomSelect(select);
+            }
+            const mobileMenu = document.getElementById('mobileNavMenu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => { const f = document.getElementById('coName'); if (f) f.focus({ preventScroll: true }); }, 50);
+        }
+
+        function closeCustomOrderModal() {
+            const modal = document.getElementById('customOrderModal');
+            if (modal) modal.classList.add('hidden');
         }
 
         // toastTimeout already declared
@@ -1947,6 +2094,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn) btn.textContent = 'USD ($)';
     }
     
+    if (typeof ensureCustomOrderModal === 'function') {
+        ensureCustomOrderModal();
+        // Link cũ /custom-order.html được thay bằng #dat-lam-rieng
+        if (location.hash === '#dat-lam-rieng') openCustomOrderModal();
+    }
     renderCart();
     if (typeof populateRoomSelector === 'function') {
         populateRoomSelector();
@@ -1984,7 +2136,8 @@ document.addEventListener('click', (event) => {
         'productModal': closeProductModal,
         'roomPreviewModal': closeRoomPreviewModal,
         'photoManagerModal': closePhotoManagerModal,
-        'handmadeCustomizerModal': closeHandmadeCustomizer
+        'handmadeCustomizerModal': closeHandmadeCustomizer,
+        'customOrderModal': closeCustomOrderModal
     };
 
     if (event.target && modalMap[event.target.id] && typeof modalMap[event.target.id] === 'function') {
@@ -2002,6 +2155,7 @@ document.addEventListener('keydown', (event) => {
         if (typeof closeRoomPreviewModal === 'function') closeRoomPreviewModal();
         if (typeof closePhotoManagerModal === 'function') closePhotoManagerModal();
         if (typeof closeHandmadeCustomizer === 'function') closeHandmadeCustomizer();
+        if (typeof closeCustomOrderModal === 'function') closeCustomOrderModal();
         if (typeof toggleCartDrawer === 'function') toggleCartDrawer(false);
     }
 });

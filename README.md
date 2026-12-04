@@ -9,11 +9,10 @@ Website tĩnh của **Mộc & Sắc Atelier** – đồ len móc, búp bê vải
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `index.html` | Trang chủ: hero, mục "Búp Bê Vải Khâu Tay" (sản phẩm chủ đạo), Tác Phẩm Tiêu Biểu, Góc Xưởng, xưởng phối màu 3D, form đặt làm riêng |
+| `index.html` | Trang chủ: hero, mục "Búp Bê Vải Khâu Tay" (sản phẩm chủ đạo), Tác Phẩm Tiêu Biểu, Góc Xưởng, section "Xưởng Đồ Len" (bàn phối màu ngay trên trang), form đặt làm riêng |
 | `catalog.html` | Bộ sưu tập 12 sản phẩm handmade, tìm kiếm & lọc kiểu dáng |
-| `custom-order.html` | Đặt làm riêng (ví thú cưng, túi len, búp bê theo yêu cầu, quà tặng) |
 | `js/products-data.js` | Danh sách sản phẩm (`products`). Trường `photo` trỏ tới ảnh thật trong `img/products/` |
-| `js/main.js` | Giỏ hàng, song ngữ VI/EN, modal sản phẩm, xưởng phối màu 3D (`craftPhotoBases`) |
+| `js/main.js` | Giỏ hàng, song ngữ VI/EN, modal sản phẩm, modal "Đặt Làm Riêng" (`openCustomOrderModal`, link `#dat-lam-rieng`), xưởng phối màu 3D (`craftPhotoBases`) |
 | `img/products/` | Ảnh sản phẩm: `xxx.jpg` = ảnh vuông 800×800 cho thẻ sản phẩm, `full_xxx.jpg` = ảnh gốc dọc |
 | `img/masks/`, `tools/` | Mặt nạ vùng màu cho xưởng phối màu và công cụ tạo mặt nạ |
 | `archive/` | Phần đã ngừng hiển thị (tranh sơn dầu) – xem `archive/oil-paintings/README.md` |
