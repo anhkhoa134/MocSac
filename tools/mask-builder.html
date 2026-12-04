@@ -23,6 +23,7 @@
     lw    : trọng số độ sáng L (mặc định 0.35; tăng khi cần tách nền trắng/xám)
     rect  : [x0,y0,x1,y1] giới hạn vùng tìm
     ellipse: [cx,cy,rx,ry] giới hạn thêm theo hình elip (vd. nón tròn)
+    poly  : [[x,y],…] giới hạn thêm theo đa giác vẽ tay (khi vải và da búp bê cùng màu, vd. váy trắng sát tay)
     close : bán kính đóng lỗ (mũi móc tối), mặc định 3
     minus : danh sách id vùng khác sẽ bị trừ ra khỏi vùng này
     within: [id, R] chỉ giữ phần nằm trong vùng id (sau khi đóng lỗ bán kính R), vd. sọc lông nằm trong thân
@@ -79,8 +80,43 @@ const MASK_CONFIG = {
     { id: 'hat', mode: 'flood', seeds: [[358,210],[300,300],[440,300],[354,200],[474,316],[250,330]], tol: 18, rect: [180,120,520,450], ellipse: [354,290,162,156] },
     { id: 'bag', mode: 'flood', seeds: [[379,568],[260,600],[500,600],[300,445],[470,445],[380,450]], tol: 14, rect: [186,430,580,730], minus: ['hat'] },
   ],
-  // len-18-bup-be-toc-hong (búp bê): tóc len hồng và bàn tay cầm búp bê trùng màu (CIELAB gần như nhau),
-  // nên không tách được bằng màu. Cần tách bằng AI (SAM 2) hoặc vẽ mask tay rồi lưu vào img/masks/.
+  // ---- Búp bê (04/12/2026) ----
+  // Bộ hai bé tóc xoăn: tóc 2 bé (khung riêng từng bé để không loang sang tường đỏ), váy hồng caro bé phải.
+  // Váy trắng bé trái trùng màu vải thân búp bê → không tách.
+  'bv-45-hai-bup-be-toc-xoan': [
+    { id: 'hair', mode: 'flood', seeds: [[140,400],[380,380],[150,450],[330,360],[200,360],[130,480]], tol: 12, lw: 1, rect: [95,290,425,470],
+      extra: [{ mode: 'flood', seeds: [[620,360],[430,480],[560,320],[500,330],[440,510],[650,480]], tol: 12, lw: 1, rect: [400,295,690,540] },
+              { mode: 'flood', seeds: [[130,480],[150,450],[120,500]], tol: 12, lw: 1, rect: [100,440,190,525] }] }, // lọn tóc dưới bé trái
+    { id: 'dress', mode: 'flood', seeds: [[530,560],[600,560],[500,600],[560,520],[520,640],[620,620],[480,640]], tol: 10, lw: 1, rect: [450,465,645,680], minus: ['hair'] },
+  ],
+  // Móc khoá búp bê: tóc (giới hạn elip quanh đầu vì túi da cùng màu nâu), váy hoa (đa giác vẽ tay, chừa hai tay).
+  'bv-44-moc-khoa-bup-be-toc-xoan': [
+    { id: 'hair', mode: 'flood', seeds: [[330,260],[420,230],[560,320],[330,330],[480,215],[520,230],[580,270]], tol: 13, lw: 0.8, ellipse: [450,295,165,112] },
+    { id: 'dress', mode: 'flood', seeds: [[400,480],[300,520],[480,540],[420,560],[350,450],[300,560],[450,600]], tol: 30, lw: 0.3,
+      poly: [[390,385],[470,385],[505,420],[520,470],[560,520],[590,595],[480,625],[360,635],[240,600],[220,525],[290,490],[330,455],[360,410]] },
+  ],
+  // Bộ ba heo: mỗi chiếc yếm một vùng (vàng, xanh đen, caro đỏ).
+  'bv-42-ba-bup-be-heo': [
+    { id: 'yellow', mode: 'flood', seeds: [[150,560],[230,590],[180,500],[140,500],[220,520],[180,600]], tol: 22, lw: 0.4, rect: [100,430,270,625], close: 4 },
+    { id: 'navy', mode: 'flood', seeds: [[360,540],[460,530],[400,570],[340,480],[470,480],[420,520]], tol: 14, lw: 0.5, rect: [315,415,505,595], close: 4 },
+    { id: 'gingham', mode: 'global', seeds: [[660,520],[580,530],[640,500],[600,450],[680,480]], tol: 20, lw: 0.5, rect: [550,405,700,560], close: 6 },
+  ],
+  // Móc khoá ếch: da ếch xanh rêu (2 bé), da ếch vàng, váy hồng của ếch vàng.
+  'bv-43-moc-khoa-ech-vai': [
+    { id: 'green', mode: 'global', seeds: [[190,360],[230,370],[130,480],[700,370],[620,480]], tol: 10, lw: 0.5, rect: [100,300,760,660] },
+    { id: 'yellow', mode: 'flood', seeds: [[330,360],[400,380],[340,580],[420,480],[360,330],[280,460],[425,470],[330,590],[380,590],[340,600],[370,600]], tol: 16, lw: 0.4, rect: [255,290,460,620] },
+    { id: 'dress', mode: 'flood', seeds: [[340,520],[380,500],[310,500],[360,470],[400,530],[300,470]], tol: 20, lw: 0.5, rect: [260,400,450,570], minus: ['yellow'] },
+  ],
+  // Công chúa: chỉ váy hồng bé phải (đa giác chừa ren chân váy). Tóc/mũ quá nhỏ & trùng màu mặt → không tách.
+  'len-05-bup-be-cong-chua': [
+    { id: 'pink', mode: 'flood', seeds: [[560,350],[600,400],[520,330],[650,420],[580,300],[620,450],[540,420],[560,200],[600,250]], tol: 12, lw: 0.5,
+      poly: [[525,165],[625,165],[640,240],[680,300],[720,380],[745,470],[600,500],[470,480],[455,430],[480,360],[500,300],[520,240]] },
+  ],
+  // Búp bê tóc hồng: tóc len hồng và bàn tay cầm búp bê trùng màu → không tách tóc. Váy hoa lấy trọn theo đa giác.
+  'len-18-bup-be-toc-hong': [
+    { id: 'dress', mode: 'global', seeds: [[380,470]], tol: 200, close: 1,
+      poly: [[335,420],[465,420],[495,430],[505,470],[515,520],[548,572],[400,592],[222,582],[270,545],[290,470],[300,430]] },
+  ],
 };
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d', { willReadFrequently: true });
@@ -114,9 +150,12 @@ function buildZone(z){
   const [x0,y0,x1,y1] = z.rect || [0,0,W,H], lw = z.lw ?? 0.35, tol = z.tol;
   const refs = z.seeds.map(refAt);
   const near = i => { const q=i*3; for(const r of refs){ const dl=(lab[q]-r[0])*lw, da=lab[q+1]-r[1], db=lab[q+2]-r[2]; if(dl*dl+da*da+db*db<=tol*tol) return true; } return false; };
-  const el = z.ellipse;
+  const el = z.ellipse, pg = z.poly;
+  const inPoly = (x,y) => { let c=false; for(let a=0,b=pg.length-1;a<pg.length;b=a++){ const [xa,ya]=pg[a],[xb,yb]=pg[b];
+    if((ya>y)!==(yb>y) && x < (xb-xa)*(y-ya)/(yb-ya)+xa) c=!c; } return c; };
   const inRect = i => { const x=i%W, y=(i/W)|0; if(!(x>=x0&&x<x1&&y>=y0&&y<y1)) return false;
-    if (el) { const dx=(x-el[0])/el[2], dy=(y-el[1])/el[3]; if (dx*dx+dy*dy>1) return false; } return true; };
+    if (el) { const dx=(x-el[0])/el[2], dy=(y-el[1])/el[3]; if (dx*dx+dy*dy>1) return false; }
+    if (pg && !inPoly(x,y)) return false; return true; };
   const hard = new Uint8Array(W*H);
   if (z.mode === 'global') {
     for (let i=0;i<W*H;i++) if (inRect(i) && near(i)) hard[i]=1;

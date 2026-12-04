@@ -634,30 +634,30 @@ function saveCurrencyToStorage() {
                 photo: 'img/products/len-02-set-mu-tui-vang.jpg', mask: 'img/masks/len-02-set-mu-tui-vang.png', patch: [379, 610, 64],
                 zones: [{ vi: 'Nón', en: 'Hat' }, { vi: 'Túi', en: 'Bag' }]
             },
-            // Búp bê: chưa tách mask màu → bộ phối màu chỉ hiện ảnh gốc, màu ghi chú khi đặt.
+            // Búp bê: mask tạo bằng tools/mask-builder.html (04/12/2026). Vùng nào trùng màu da/nền thì không tách.
             'HM-DOLL-ROSE-01': {
-                photo: 'img/products/len-18-bup-be-toc-hong.jpg', mask: null, patch: [400, 560, 42],
-                zones: []
+                photo: 'img/products/len-18-bup-be-toc-hong.jpg', mask: 'img/masks/len-18-bup-be-toc-hong.png', patch: [400, 500, 36],
+                zones: [{ vi: 'Váy hoa', en: 'Floral dress' }]
             },
             'HM-DOLL-CURLY-SET-08': {
-                photo: 'img/products/bv-45-hai-bup-be-toc-xoan.jpg', mask: null, patch: [400, 520, 40],
-                zones: []
+                photo: 'img/products/bv-45-hai-bup-be-toc-xoan.jpg', mask: 'img/masks/bv-45-hai-bup-be-toc-xoan.png', patch: [262, 610, 34],
+                zones: [{ vi: 'Tóc xoăn', en: 'Curly hair' }, { vi: 'Váy caro bé phải', en: 'Right doll gingham dress' }]
             },
             'HM-DOLL-CHARM-09': {
-                photo: 'img/products/bv-44-moc-khoa-bup-be-toc-xoan.jpg', mask: null, patch: [400, 520, 40],
-                zones: []
+                photo: 'img/products/bv-44-moc-khoa-bup-be-toc-xoan.jpg', mask: 'img/masks/bv-44-moc-khoa-bup-be-toc-xoan.png', patch: [410, 530, 38],
+                zones: [{ vi: 'Tóc xoăn', en: 'Curly hair' }, { vi: 'Váy hoa', en: 'Floral dress' }]
             },
             'HM-DOLL-PIG-10': {
-                photo: 'img/products/bv-42-ba-bup-be-heo.jpg', mask: null, patch: [400, 520, 40],
-                zones: []
+                photo: 'img/products/bv-42-ba-bup-be-heo.jpg', mask: 'img/masks/bv-42-ba-bup-be-heo.png', patch: [410, 535, 30],
+                zones: [{ vi: 'Yếm bé trái', en: 'Left overalls' }, { vi: 'Yếm bé giữa', en: 'Middle overalls' }, { vi: 'Yếm bé phải', en: 'Right overalls' }]
             },
             'HM-CHARM-FROG-11': {
-                photo: 'img/products/bv-43-moc-khoa-ech-vai.jpg', mask: null, patch: [400, 520, 40],
-                zones: []
+                photo: 'img/products/bv-43-moc-khoa-ech-vai.jpg', mask: 'img/masks/bv-43-moc-khoa-ech-vai.png', patch: [355, 505, 30],
+                zones: [{ vi: 'Da ếch xanh rêu', en: 'Moss-green frog skin' }, { vi: 'Da ếch vàng', en: 'Yellow frog skin' }, { vi: 'Váy ếch vàng', en: 'Yellow frog dress' }]
             },
             'HM-DOLL-PRINCESS-12': {
-                photo: 'img/products/len-05-bup-be-cong-chua.jpg', mask: null, patch: [400, 520, 40],
-                zones: []
+                photo: 'img/products/len-05-bup-be-cong-chua.jpg', mask: 'img/masks/len-05-bup-be-cong-chua.png', patch: [600, 410, 40],
+                zones: [{ vi: 'Váy hồng', en: 'Pink gown' }]
             }
         };
 
@@ -726,8 +726,45 @@ function saveCurrencyToStorage() {
                 hang: [{ id: 'bag-left', vi: 'Góc túi trái', en: 'Bag left corner', p: [0.27, 0.56] },
                        { id: 'bag-right', vi: 'Góc túi phải', en: 'Bag right corner', p: [0.69, 0.56] }],
                 front: [[0.28, 0.61], [0.69, 0.61], [0.69, 0.86], [0.28, 0.86]]
+            },
+            // Búp bê: charm treo ở tay bé / khoen móc khoá; front = thân váy (cho ghim/nơ sau này).
+            'HM-DOLL-ROSE-01': {
+                scale: 0.8,
+                hang: [{ id: 'hand-left', vi: 'Tay trái bé', en: 'Doll left hand', p: [0.30, 0.66] },
+                       { id: 'hand-right', vi: 'Tay phải bé', en: 'Doll right hand', p: [0.68, 0.64] }],
+                front: [[0.40, 0.53], [0.60, 0.53], [0.66, 0.70], [0.30, 0.71]]
+            },
+            'HM-DOLL-CURLY-SET-08': {
+                scale: 0.8,
+                hang: [{ id: 'hand-left', vi: 'Tay bé trái', en: 'Left doll hand', p: [0.17, 0.78] },
+                       { id: 'hand-right', vi: 'Tay bé phải', en: 'Right doll hand', p: [0.85, 0.74] }],
+                front: [[0.59, 0.60], [0.79, 0.60], [0.80, 0.82], [0.58, 0.82]]
+            },
+            'HM-DOLL-CHARM-09': {
+                scale: 0.85,
+                hang: [{ id: 'key-ring', vi: 'Khoen móc khoá', en: 'Key ring', p: [0.745, 0.275] },
+                       { id: 'hand-right', vi: 'Tay phải bé', en: 'Doll right hand', p: [0.71, 0.63] }],
+                front: [[0.42, 0.52], [0.62, 0.52], [0.70, 0.73], [0.32, 0.74]]
+            },
+            'HM-DOLL-PIG-10': {
+                scale: 0.7,
+                hang: [{ id: 'pig-left', vi: 'Tay heo trái', en: 'Left piglet hand', p: [0.33, 0.66] },
+                       { id: 'pig-middle', vi: 'Tay heo giữa', en: 'Middle piglet hand', p: [0.61, 0.60] },
+                       { id: 'pig-right', vi: 'Tay heo phải', en: 'Right piglet hand', p: [0.90, 0.59] }],
+                front: [[0.42, 0.56], [0.60, 0.56], [0.60, 0.72], [0.42, 0.72]]
+            },
+            'HM-CHARM-FROG-11': {
+                scale: 0.7,
+                hang: [{ id: 'frog-yellow', vi: 'Tay ếch vàng', en: 'Yellow frog hand', p: [0.545, 0.62] },
+                       { id: 'frog-green', vi: 'Tay ếch xanh', en: 'Green frog hand', p: [0.935, 0.62] }],
+                front: [[0.36, 0.53], [0.54, 0.53], [0.54, 0.68], [0.36, 0.68]]
+            },
+            'HM-DOLL-PRINCESS-12': {
+                scale: 0.8,
+                hang: [{ id: 'hand-right', vi: 'Tay công chúa hồng (nơ)', en: 'Pink princess hand (bow)', p: [0.595, 0.45] },
+                       { id: 'hand-left', vi: 'Tay công chúa vàng (hoa)', en: 'Golden princess hand (flowers)', p: [0.27, 0.515] }],
+                front: [[0.64, 0.40], [0.86, 0.48], [0.88, 0.60], [0.60, 0.62]]
             }
-            // HM-DOLL-ROSE-01: búp bê không có quai / mặt túi → không gắn phụ kiện.
         };
 
         // ---- Color math (sRGB <-> CIELAB D65) with lookup tables for speed ----
