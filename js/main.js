@@ -57,33 +57,34 @@ function saveCurrencyToStorage() {
                 navCustom: "Đặt Làm Riêng",
                 cartBtnText: "Giỏ hàng",
                 heroTitlePart1: "Đồ Len Thêu Tay Có Hồn.",
-                heroTitlePart2: "Tranh Sơn Dầu Độc Bản 1/1.",
-                heroDesc: "Mỗi chiếc túi len, búp bê vải hay bức tranh sơn dầu đắp nổi tại Mộc & Sắc chỉ có một phiên bản duy nhất. Tự tay phối màu món đồ bạn thích hoặc ướm thử tranh lên tường nhà chỉ trong 3 giây.",
+                heroTitlePart2: "Búp Bê Vải Khâu Tay Độc Bản.",
+                heroDesc: "Mỗi chiếc túi len, búp bê vải hay móc khóa vải tại Mộc & Sắc đều được móc, khâu tay từng chiếc một. Tự tay phối màu món đồ bạn thích ngay trên web, hoặc gửi ý tưởng để tụi mình làm riêng.",
                 heroCtaHandmade: "Phối Màu Đồ Len 3D",
-                heroCtaRoom: "Ướm Thử Tranh Lên Tường",
+                heroCtaRoom: "Xem Búp Bê Vải",
                 stat1Label: "Nhận khâu theo ảnh thú cưng",
-                stat2Label: "Tranh 1/1 có giấy chứng nhận COA",
+                stat2Label: "Khâu & móc tay 100%",
                 heroCard1Tag: "🧸 Sản Phẩm Chủ Đạo",
                 heroCard1Title: "Búp Bê Vải Khâu Tay",
                 heroCard1Sub: "Mỗi bé một gương mặt riêng",
-                heroCard2Title: "Tranh Sơn Dầu Đắp Nổi",
-                heroCard2Sub: "Bấm để ướm thử lên tường nhà",
+                heroCard2Title: "Túi Len Thêu Hoa",
+                heroCard2Sub: "Tự phối màu 3D",
+                heroCard2Tag: "🧶 Túi Len Móc",
                 filterSpecAll: "Mọi kiểu dáng",
                 filterSpecFramed: "Tranh Có Khung",
                 filterSpecRaw: "Tranh Bản Mộc (Không khung)",
                 filterSpecBag: "Túi & Nón Len Móc",
                 filterSpecDoll: "Búp Bê & Ví Mèo Khâu Tay",
-                tabAll: "Tất cả (35)",
-                tabHandmade: "Đồ Thêu & Len (7)",
+                tabAll: "Tất cả (12)",
+                tabHandmade: "Đồ Len & Búp Bê (12)",
                 tabOilPainting: "Tranh Sơn Dầu (28)",
                 tabHealing: "Tranh Chữa Lành (12)",
                 tabPeace: "Tranh Bình An (9)",
                 tabProsperity: "Tranh Thịnh Vượng (7)",
                 customBadge: "ĐẶT LÀM RIÊNG THEO YÊU CẦU",
-                customTitle: "Gửi Ảnh Thú Cưng Hoặc Không Gian Nhà Bạn Cho Nghệ Nhân",
-                customDesc: "Muốn làm một chiếc ví vải giống hệt bé mèo cam ở nhà? Hay cần tư vấn bức tranh sơn dầu hợp mệnh, hợp màu sofa? Để lại lời nhắn, tụi mình sẽ phác thảo và báo giá trong 2 giờ.",
+                customTitle: "Gửi Ảnh Thú Cưng Hoặc Ý Tưởng Cho Nghệ Nhân",
+                customDesc: "Muốn làm một chiếc ví vải giống hệt bé mèo cam ở nhà, hay một bé búp bê theo màu tóc, màu váy bạn thích? Để lại lời nhắn, tụi mình sẽ phác thảo và báo giá trong 2 giờ.",
                 customFeat1Sub: "Hoàn thiện đồ thêu/len đặt riêng",
-                customFeat2Sub: "Kèm giấy chứng nhận Tranh 1/1",
+                customFeat2Sub: "Cho đồ len & vải handmade",
                 formNameLabel: "Tên của bạn *",
                 formContactLabel: "Số điện thoại / Zalo / Email *",
                 formServiceLabel: "Bạn muốn đặt làm gì?",
@@ -94,7 +95,7 @@ function saveCurrencyToStorage() {
                 formSpaceLabel: "Ghi chú nhanh (Màu sắc / Kích thước)",
                 formNoteLabel: "Ý tưởng của bạn hoặc mã sản phẩm cần tư vấn *",
                 formSubmitBtn: "Gửi Yêu Cầu Ngay",
-                footerAbout: "Đồ Thêu Len Handmade & Tranh Sơn Dầu Độc Bản 1/1",
+                footerAbout: "Đồ Len, Búp Bê Vải & Thêu Tay Handmade",
                 specSize: "Kích thước:",
                 specMaterial: "Chất liệu:",
                 specSpace: "Phù hợp:",
@@ -141,33 +142,34 @@ function saveCurrencyToStorage() {
                 navCustom: "Custom Order",
                 cartBtnText: "Bag",
                 heroTitlePart1: "Soulful Hand-Stitched Crochet.",
-                heroTitlePart2: "1/1 Original Impasto Oil Art.",
-                heroDesc: "Every crochet bag, linen doll, and textured oil painting at Moc & Sac is one-of-a-kind. Customize your favorite handmade piece or preview paintings on your wall in seconds.",
+                heroTitlePart2: "One-of-a-Kind Hand-Sewn Dolls.",
+                heroDesc: "Every crochet bag, cloth doll and bag charm at Moc & Sac is crocheted or sewn by hand, one at a time. Customize your favorite piece right here, or send us your idea for a custom order.",
                 heroCtaHandmade: "Customize Crochet 3D",
-                heroCtaRoom: "Try Paintings on Wall",
+                heroCtaRoom: "See Cloth Dolls",
                 stat1Label: "Custom pet portrait pouches",
-                stat2Label: "1/1 Oil Art with signed COA",
+                stat2Label: "100% hand-sewn & crocheted",
                 heroCard1Tag: "🧸 Signature Piece",
                 heroCard1Title: "Hand-Sewn Cloth Dolls",
                 heroCard1Sub: "Every doll has her own face",
-                heroCard2Title: "1/1 Impasto Oil Paintings",
-                heroCard2Sub: "Click to preview on your wall",
+                heroCard2Title: "Embroidered Crochet Bags",
+                heroCard2Sub: "Customize colors in 3D",
+                heroCard2Tag: "🧶 Crochet Bags",
                 filterSpecAll: "All Styles",
                 filterSpecFramed: "Framed Paintings",
                 filterSpecRaw: "Unframed Raw Canvas",
                 filterSpecBag: "Crochet Bags & Hats",
                 filterSpecDoll: "Dolls & Pet Pouches",
-                tabAll: "All (35)",
-                tabHandmade: "Handmade Crochet (7)",
+                tabAll: "All (12)",
+                tabHandmade: "Crochet & Dolls (12)",
                 tabOilPainting: "1/1 Oil Paintings (28)",
                 tabHealing: "Healing Art (12)",
                 tabPeace: "Inner Peace Art (9)",
                 tabProsperity: "Prosperity Art (7)",
                 customBadge: "BESPOKE COMMISSIONS",
-                customTitle: "Send Us Your Pet Photo or Living Room Space",
-                customDesc: "Want a quilted zipper pouch modelled after your chubby cat? Or need help picking a 1/1 oil painting that matches your sofa? Leave a note and get a sketch within 2 hours.",
+                customTitle: "Send Us Your Pet Photo or Your Idea",
+                customDesc: "Want a quilted pouch modelled after your chubby cat, or a doll with the hair and dress colors you love? Leave a note and get a sketch and quote within 2 hours.",
                 customFeat1Sub: "Custom handmade turnaround",
-                customFeat2Sub: "Includes signed 1/1 COA",
+                customFeat2Sub: "For handmade crochet & cloth pieces",
                 formNameLabel: "Your Name *",
                 formContactLabel: "Phone / WhatsApp / Email *",
                 formServiceLabel: "What would you like to commission?",
@@ -178,7 +180,7 @@ function saveCurrencyToStorage() {
                 formSpaceLabel: "Quick Note (Colors / Size)",
                 formNoteLabel: "Your Idea or Favorite Product Code *",
                 formSubmitBtn: "Send Request Now",
-                footerAbout: "Handmade Crochet & 1/1 Original Oil Paintings",
+                footerAbout: "Handmade Crochet, Cloth Dolls & Embroidery",
                 specSize: "Dimensions:",
                 specMaterial: "Material:",
                 specSpace: "Best for:",
@@ -257,8 +259,8 @@ function saveCurrencyToStorage() {
             const searchInput = document.getElementById('searchInput');
             if (searchInput) {
                 searchInput.placeholder = lang === 'vi'
-                    ? 'Tìm túi len, mèo cam, tranh...'
-                    : 'Search crochet bag, cat pouch, painting...';
+                    ? 'Tìm túi len, búp bê, mèo cam...'
+                    : 'Search crochet bag, doll, cat pouch...';
             }
 
             if (typeof renderProducts === 'function' && document.getElementById('productGrid')) {
@@ -312,12 +314,12 @@ function saveCurrencyToStorage() {
 
         // --- 6. RENDER PRODUCT CATALOG GRID ---
         function setMainCategory(cat) {
-            if (cat === 'all' || cat === 'handmade') setFilterTab('handmade');
-            else if (cat === 'oilpainting') setFilterTab('oilpainting');
+            // Tranh sơn dầu đã lưu trữ (04/12/2026) – mọi danh mục về đồ handmade
+            setFilterTab('handmade');
         }
 
         function filterByPillar(pillar) {
-            setFilterTab('oilpainting');
+            setFilterTab('handmade');
             document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
         }
 
@@ -631,9 +633,29 @@ function saveCurrencyToStorage() {
                 photo: 'img/products/len-02-set-mu-tui-vang.jpg', mask: 'img/masks/len-02-set-mu-tui-vang.png', patch: [379, 610, 64],
                 zones: [{ vi: 'Nón', en: 'Hat' }, { vi: 'Túi', en: 'Bag' }]
             },
-            // Tóc len và bàn tay cầm búp bê trùng màu nên chưa tách mask tự động được → chỉ xem ảnh gốc.
+            // Búp bê: chưa tách mask màu → bộ phối màu chỉ hiện ảnh gốc, màu ghi chú khi đặt.
             'HM-DOLL-ROSE-01': {
                 photo: 'img/products/len-18-bup-be-toc-hong.jpg', mask: null, patch: [400, 560, 42],
+                zones: []
+            },
+            'HM-DOLL-CURLY-SET-08': {
+                photo: 'img/products/bv-45-hai-bup-be-toc-xoan.jpg', mask: null, patch: [400, 520, 40],
+                zones: []
+            },
+            'HM-DOLL-CHARM-09': {
+                photo: 'img/products/bv-44-moc-khoa-bup-be-toc-xoan.jpg', mask: null, patch: [400, 520, 40],
+                zones: []
+            },
+            'HM-DOLL-PIG-10': {
+                photo: 'img/products/bv-42-ba-bup-be-heo.jpg', mask: null, patch: [400, 520, 40],
+                zones: []
+            },
+            'HM-CHARM-FROG-11': {
+                photo: 'img/products/bv-43-moc-khoa-ech-vai.jpg', mask: null, patch: [400, 520, 40],
+                zones: []
+            },
+            'HM-DOLL-PRINCESS-12': {
+                photo: 'img/products/len-05-bup-be-cong-chua.jpg', mask: null, patch: [400, 520, 40],
                 zones: []
             }
         };
@@ -1658,7 +1680,7 @@ function saveCurrencyToStorage() {
             const name = document.getElementById('custName').value;
             document.getElementById('customOrderForm').reset();
             showToast(currentLang === 'vi'
-                ? `Cảm ơn ${name}! Yêu cầu đặt riêng & tư vấn tranh đã được gửi tới nghệ nhân.`
+                ? `Cảm ơn ${name}! Yêu cầu đặt làm riêng đã được gửi tới nghệ nhân.`
                 : `Thank you ${name}! Your bespoke commission & art inquiry has been sent.`);
         }
 
@@ -1675,10 +1697,8 @@ function saveCurrencyToStorage() {
         }
 
         function updateHeroImages() {
-            const gtnlPainting = products.find(p => p.id === 'NAG-GTNL-6080');
-            // Ảnh búp bê thật (BV-45) đã gắn sẵn trong index.html
-            const heroPaintingImg = document.getElementById('heroPaintingImg');
-            if (gtnlPainting && heroPaintingImg) heroPaintingImg.src = getProductImageSrc(gtnlPainting);
+            // Ảnh hero là ảnh thật gắn sẵn trong index.html (BV-45, LEN-12).
+            // Tranh sơn dầu đã lưu trữ ở archive/oil-paintings/ nên không còn ảnh tranh để nạp.
         }
 
 
