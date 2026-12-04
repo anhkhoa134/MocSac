@@ -14,6 +14,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "doll",
                 localFileHint: "image_c1a7d1.jpg",
+                photo: "img/products/len-18-bup-be-toc-hong.jpg", // ảnh thật từ Drive
                 artStyle: "doll_pink",
                 priceVND: 480000,
                 size: "Cao 16cm (Nằm gọn lòng bàn tay / Palm-sized)",
@@ -35,6 +36,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "bag",
                 localFileHint: "image_c1a7cb.jpg",
+                photo: "img/products/len-15-tui-hong-soc-charm.jpg", // ảnh thật từ Drive
                 artStyle: "bag_ocean_pink",
                 priceVND: 1250000,
                 size: "34cm x 28cm x 10cm",
@@ -56,6 +58,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "bag",
                 localFileHint: "image_c1a792.jpg",
+                photo: "img/products/len-11-tui-huong-duong.jpg", // ảnh thật từ Drive
                 artStyle: "bag_sunflower",
                 priceVND: 1180000,
                 size: "36cm x 30cm",
@@ -77,6 +80,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "bag",
                 localFileHint: "image_c1a78f.jpg",
+                photo: "img/products/len-12-tui-hoa-dao.jpg", // ảnh thật từ Drive
                 artStyle: "bag_sakura_black",
                 priceVND: 1450000,
                 size: "30cm x 25cm x 9cm",
@@ -98,6 +102,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "bag",
                 localFileHint: "image_c1a78c.jpg",
+                photo: "img/products/len-13-tui-tim-no-hong.jpg", // ảnh thật từ Drive
                 artStyle: "bag_fuchsia_bow",
                 priceVND: 1090000,
                 size: "28cm x 22cm x 8cm",
@@ -119,6 +124,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "doll",
                 localFileHint: "image_c1a772.jpg",
+                photo: "img/products/len-08-tui-meo-kem.jpg", // ảnh thật từ Drive
                 artStyle: "pouch_orange_cat",
                 priceVND: 590000,
                 size: "18cm x 15cm (Đựng thẻ, tiền, son, tai nghe)",
@@ -140,6 +146,7 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
                 pillar: "handmade",
                 spec: "bag",
                 localFileHint: "image_c1a755.jpg",
+                photo: "img/products/len-02-set-mu-tui-vang.jpg", // ảnh thật từ Drive
                 artStyle: "set_yellow_hat_bag",
                 priceVND: 1550000,
                 size: "Túi 35x26cm + Nón rộng vành chuẩn vòng đầu 55-58cm",
@@ -728,6 +735,9 @@ const customPhotoMap = {}; // Stores user-uploaded Overrides
         function getProductImageSrc(product) {
             if (customPhotoMap[product.id]) {
                 return customPhotoMap[product.id];
+            }
+            if (product.photo) {
+                return product.photo;
             }
             if (generatedDataUrls[product.id]) {
                 return generatedDataUrls[product.id];

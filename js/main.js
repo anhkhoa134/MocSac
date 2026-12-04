@@ -63,9 +63,9 @@ function saveCurrencyToStorage() {
                 heroCtaRoom: "Ướm Thử Tranh Lên Tường",
                 stat1Label: "Nhận khâu theo ảnh thú cưng",
                 stat2Label: "Tranh 1/1 có giấy chứng nhận COA",
-                heroCard1Tag: "🧶 Đồ Thêu & Len",
-                heroCard1Title: "Túi Len & Búp Bê Khâu Tay",
-                heroCard1Sub: "Bấm để tự phối màu & size",
+                heroCard1Tag: "🧸 Sản Phẩm Chủ Đạo",
+                heroCard1Title: "Búp Bê Vải Khâu Tay",
+                heroCard1Sub: "Mỗi bé một gương mặt riêng",
                 heroCard2Title: "Tranh Sơn Dầu Đắp Nổi",
                 heroCard2Sub: "Bấm để ướm thử lên tường nhà",
                 filterSpecAll: "Mọi kiểu dáng",
@@ -147,9 +147,9 @@ function saveCurrencyToStorage() {
                 heroCtaRoom: "Try Paintings on Wall",
                 stat1Label: "Custom pet portrait pouches",
                 stat2Label: "1/1 Oil Art with signed COA",
-                heroCard1Tag: "🧶 Crochet & Linen",
-                heroCard1Title: "Handmade Crochet & Dolls",
-                heroCard1Sub: "Click to customize color & size",
+                heroCard1Tag: "🧸 Signature Piece",
+                heroCard1Title: "Hand-Sewn Cloth Dolls",
+                heroCard1Sub: "Every doll has her own face",
                 heroCard2Title: "1/1 Impasto Oil Paintings",
                 heroCard2Sub: "Click to preview on your wall",
                 filterSpecAll: "All Styles",
@@ -1675,10 +1675,10 @@ function saveCurrencyToStorage() {
         }
 
         function updateHeroImages() {
-            const sakuraBag = products.find(p => p.id === 'HM-BAG-SAKURA-04');
             const gtnlPainting = products.find(p => p.id === 'NAG-GTNL-6080');
-            if (sakuraBag) document.getElementById('heroHandmadeImg').src = getProductImageSrc(sakuraBag);
-            if (gtnlPainting) document.getElementById('heroPaintingImg').src = getProductImageSrc(gtnlPainting);
+            // Ảnh búp bê thật (BV-45) đã gắn sẵn trong index.html
+            const heroPaintingImg = document.getElementById('heroPaintingImg');
+            if (gtnlPainting && heroPaintingImg) heroPaintingImg.src = getProductImageSrc(gtnlPainting);
         }
 
 
