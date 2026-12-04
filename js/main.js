@@ -103,6 +103,10 @@ function saveCurrencyToStorage() {
                 tryInRoomBtn: "Ướm Thử Lên Tường",
                 customizeCraftBtn: "Phối Màu & Đổi Size",
                 craftModalTitle: "Xưởng Tự Phối Màu & Thiết Kế Đồ Len Handmade",
+                craftSectionBadge: "🧶 Xưởng Đồ Len",
+                craftSectionTitle: "Tự Tay Phối Màu Món Đồ Len Của Bạn",
+                craftSectionDesc: "Chọn mẫu, đổi màu len từng phần, đính phụ kiện hoặc ảnh bé cưng, thêu tên riêng – xem trước ngay bên dưới rồi chốt mẫu vào giỏ.",
+                craftSectionSteps: "6 BƯỚC PHỐI MÀU",
                 craftBgLabel: "Đổi nền:",
                 phoneScaleLabel: "So sánh kích cỡ",
                 craftStep1: "1. Chọn Mẫu Đồ Len Bạn Thích",
@@ -188,6 +192,10 @@ function saveCurrencyToStorage() {
                 tryInRoomBtn: "Preview on Wall",
                 customizeCraftBtn: "Customize Color & Size",
                 craftModalTitle: "3D Handmade Crochet Customizer Studio",
+                craftSectionBadge: "🧶 Crochet Studio",
+                craftSectionTitle: "Design Your Own Crochet Piece",
+                craftSectionDesc: "Pick a style, recolor each part, add charms or your pet's photo, embroider a name – preview it live below, then add it to your bag.",
+                craftSectionSteps: "6 STEPS TO YOUR PIECE",
                 craftBgLabel: "Backdrop:",
                 phoneScaleLabel: "Size Comparison",
                 craftStep1: "1. Choose Base Style",
@@ -277,8 +285,7 @@ function saveCurrencyToStorage() {
             }
             if (typeof populateCraftBaseSelector === 'function' && document.getElementById('craftBaseSelect')) {
                 populateCraftBaseSelector();
-                const craftModal = document.getElementById('handmadeCustomizerModal');
-                if (craftModal && !craftModal.classList.contains('hidden')) {
+                if (isCraftStudioVisible()) {
                     refreshCraftControls();
                     renderCraftCustomCanvas();
                 }
@@ -305,8 +312,7 @@ function saveCurrencyToStorage() {
                 const modalPrice = document.getElementById('modalPrice');
                 if (p && modalPrice) modalPrice.textContent = formatPrice(p.priceVND);
             }
-            const craftModal = document.getElementById('handmadeCustomizerModal');
-            if (craftModal && !craftModal.classList.contains('hidden') && typeof renderCraftCustomCanvas === 'function') {
+            if (typeof isCraftStudioVisible === 'function' && isCraftStudioVisible()) {
                 renderCraftCustomCanvas();
             }
             saveCurrencyToStorage();
@@ -926,22 +932,64 @@ function saveCurrencyToStorage() {
             }
         }
 
-        function openHandmadeCustomizer(productId) {
+        // Trang chủ nhúng bàn phối màu trực tiếp (section #xuong-do-len);
+        // catalog / custom-order vẫn dùng modal #handmadeCustomizerModal.
+        function getCraftInlineSection() {
+            return document.getElementById('xuong-do-len');
+        }
+
+        function isCraftStudioVisible() {
+            if (getCraftInlineSection()) return true;
+            const modal = document.getElementById('handmadeCustomizerModal');
+            return !!modal && !modal.classList.contains('hidden');
+        }
+
+        function setupCraftStudio(productId) {
             const hmProducts = products.filter(p => p.category === 'handmade');
             const target = hmProducts.find(p => p.id === productId) || hmProducts[0];
-            if (!target) return;
+            if (!target) return false;
 
             initCraftAccessoryDrag();
             populateCraftBaseSelector(target.id);
             applyDefaultCraftPresetForProduct(target.id);
             refreshCraftControls();
             renderCraftCustomCanvas();
+            return true;
+        }
 
-            document.getElementById('handmadeCustomizerModal').classList.remove('hidden');
+        function openHandmadeCustomizer(productId) {
+            if (!setupCraftStudio(productId)) return;
+            const inline = getCraftInlineSection();
+            if (inline) {
+                inline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+            const modal = document.getElementById('handmadeCustomizerModal');
+            if (modal) modal.classList.remove('hidden');
         }
 
         function closeHandmadeCustomizer() {
-            document.getElementById('handmadeCustomizerModal').classList.add('hidden');
+            const modal = document.getElementById('handmadeCustomizerModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // Khởi tạo bàn phối màu inline khi section sắp vào khung nhìn (tránh tải ảnh mẫu ngay lúc mở trang)
+        function initInlineCraftStudio() {
+            const inline = getCraftInlineSection();
+            if (!inline) return;
+            const start = () => {
+                // Đã được openHandmadeCustomizer() khởi tạo (vd. bấm "Phối màu" trên thẻ sản phẩm) thì giữ nguyên
+                const canvas = document.getElementById('craftCustomCanvas');
+                if (canvas && !canvas.dataset.accDrag) setupCraftStudio(craftState.baseProductId);
+            };
+            if (!('IntersectionObserver' in window)) { start(); return; }
+            const io = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) {
+                    io.disconnect();
+                    start();
+                }
+            }, { rootMargin: '600px 0px' });
+            io.observe(inline);
         }
 
         function applyDefaultCraftPresetForProduct(prodId) {
@@ -1905,6 +1953,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (typeof populateCraftBaseSelector === 'function') {
         populateCraftBaseSelector();
+    }
+    if (typeof initInlineCraftStudio === 'function') {
+        initInlineCraftStudio();
     }
     if (typeof updateHeroImages === 'function') {
         updateHeroImages();
