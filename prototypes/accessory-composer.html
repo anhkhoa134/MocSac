@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
 ================================================================================
- Mộc & Sắc — Accessory composer prototype (2.5D on real product photos)
+ Saigon Cozy Corner — Accessory composer prototype (2.5D on real product photos)
 ================================================================================
  Shoppers drag accessories (hanging charms, pins, bows) from the tray onto a real
  product photo. Accessories snap only to compatible anchors on that product.
@@ -212,7 +212,7 @@
       <button id="btnClear" class="danger">Xóa hết</button>
     </div>
     <textarea id="jsonOut" spellcheck="false" placeholder="JSON thiết kế sẽ hiện ở đây…" aria-label="JSON thiết kế"></textarea>
-    <div class="png-out" id="pngOut"><img id="pngImg" alt="Ảnh xuất PNG"><a id="pngLink" download="moc-sac-thiet-ke.png">Tải lại file PNG</a></div>
+    <div class="png-out" id="pngOut"><img id="pngImg" alt="Ảnh xuất PNG"><a id="pngLink" download="saigon-cozy-corner-thiet-ke.png">Tải lại file PNG</a></div>
   </aside>
 </div>
 
@@ -914,7 +914,7 @@ $('btnPng').onclick = () => {
   hintGroup.visible(true); select(prevSel);
   if (!url) return;
   $('pngImg').src = url; $('pngLink').href = url;
-  $('pngLink').download = `moc-sac-${product.id.toLowerCase()}-thiet-ke.png`;
+  $('pngLink').download = `saigon-cozy-corner-${product.id.toLowerCase()}-thiet-ke.png`;
   $('pngOut').style.display = 'block';
   $('pngLink').click();
   setStatus(`Đã xuất PNG ${PW}×${PH}.`);

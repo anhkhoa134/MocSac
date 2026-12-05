@@ -1,5 +1,5 @@
 /**
- * Mộc & Sắc Atelier - Product Catalog Data & Procedural Artwork Engine
+ * Saigon Cozy Corner - Product Catalog Data & Procedural Artwork Engine
  */
 
 const customPhotoMap = {}; // Stores user-uploaded Overrides

@@ -1,6 +1,6 @@
 # MocSac
 
-Website tĩnh của **Mộc & Sắc Atelier** – đồ len móc, búp bê vải và thêu tay handmade.
+Website tĩnh của **Saigon Cozy Corner** – đồ len móc, búp bê vải và thêu tay handmade.
 
 - Website: https://anhkhoa134.github.io/MocSac/ (GitHub Pages, build tự động từ nhánh `main`, thư mục gốc)
 - Chạy thử trên máy: `python3 -m http.server 8765` rồi mở http://localhost:8765

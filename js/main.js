@@ -1,5 +1,5 @@
 /**
- * Mộc & Sắc Atelier - Core Application Logic & State Management
+ * Saigon Cozy Corner - Core Application Logic & State Management
  */
 
 // --- 1. STATE MANAGEMENT WITH PERSISTENCE ---
@@ -58,7 +58,7 @@ function saveCurrencyToStorage() {
                 cartBtnText: "Giỏ hàng",
                 heroTitlePart1: "Đồ Len Thêu Tay Có Hồn.",
                 heroTitlePart2: "Búp Bê Vải Khâu Tay Độc Bản.",
-                heroDesc: "Mỗi chiếc túi len, búp bê vải hay móc khóa vải tại Mộc & Sắc đều được móc, khâu tay từng chiếc một. Tự tay phối màu món đồ bạn thích ngay trên web, hoặc gửi ý tưởng để tụi mình làm riêng.",
+                heroDesc: "Mỗi chiếc túi len, búp bê vải hay móc khóa vải tại Saigon Cozy Corner đều được móc, khâu tay từng chiếc một. Tự tay phối màu món đồ bạn thích ngay trên web, hoặc gửi ý tưởng để tụi mình làm riêng.",
                 heroCtaHandmade: "Phối Màu Đồ Len 3D",
                 heroCtaRoom: "Xem Búp Bê Vải",
                 stat1Label: "Nhận khâu theo ảnh thú cưng",
@@ -164,7 +164,7 @@ function saveCurrencyToStorage() {
                 cartBtnText: "Bag",
                 heroTitlePart1: "Soulful Hand-Stitched Crochet.",
                 heroTitlePart2: "One-of-a-Kind Hand-Sewn Dolls.",
-                heroDesc: "Every crochet bag, cloth doll and bag charm at Moc & Sac is crocheted or sewn by hand, one at a time. Customize your favorite piece right here, or send us your idea for a custom order.",
+                heroDesc: "Every crochet bag, cloth doll and bag charm at Saigon Cozy Corner is crocheted or sewn by hand, one at a time. Customize your favorite piece right here, or send us your idea for a custom order.",
                 heroCtaHandmade: "Customize Crochet 3D",
                 heroCtaRoom: "See Cloth Dolls",
                 stat1Label: "Custom pet portrait pouches",
