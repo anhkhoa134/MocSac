@@ -111,6 +111,7 @@ function saveCurrencyToStorage() {
                 coSpecsLabel: "Kích thước & màu sắc mong muốn",
                 coNoteLabel: "Mô tả chi tiết ý tưởng của bạn *",
                 coSubmitBtn: "Gửi Yêu Cầu Tới Nghệ Nhân",
+                backToTop: "Lên đầu trang",
                 footerAbout: "Đồ Len, Búp Bê Vải & Thêu Tay Handmade",
                 specSize: "Kích thước:",
                 specMaterial: "Chất liệu:",
@@ -216,6 +217,7 @@ function saveCurrencyToStorage() {
                 coSpecsLabel: "Preferred size & colors",
                 coNoteLabel: "Describe your idea in detail *",
                 coSubmitBtn: "Send to Our Artisan",
+                backToTop: "Back to top",
                 footerAbout: "Handmade Crochet, Cloth Dolls & Embroidery",
                 specSize: "Dimensions:",
                 specMaterial: "Material:",
@@ -295,6 +297,12 @@ function saveCurrencyToStorage() {
 
             const brandTagline = document.getElementById('brandTagline');
             if (brandTagline && i18n[lang]) brandTagline.textContent = i18n[lang].brandTagline;
+
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            if (backToTopBtn && i18n[lang].backToTop) {
+                backToTopBtn.title = i18n[lang].backToTop;
+                backToTopBtn.setAttribute('aria-label', i18n[lang].backToTop);
+            }
 
             const searchInput = document.getElementById('searchInput');
             if (searchInput) {
@@ -1916,6 +1924,38 @@ function saveCurrencyToStorage() {
             if (modal) modal.classList.add('hidden');
         }
 
+        // --- 11c. NÚT LÊN ĐẦU TRANG ---
+        function initBackToTop() {
+            if (document.getElementById('backToTopBtn')) return;
+            const label = (i18n[currentLang] && i18n[currentLang].backToTop) || i18n.vi.backToTop;
+            const btn = document.createElement('button');
+            btn.id = 'backToTopBtn';
+            btn.type = 'button';
+            btn.title = label;
+            btn.setAttribute('aria-label', label);
+            btn.className = 'fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-slateart hover:bg-terracotta text-white shadow-lg border border-white/20 flex items-center justify-center text-sm sm:text-base transition-all duration-300 opacity-0 translate-y-3 pointer-events-none';
+            btn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+            btn.addEventListener('click', () => {
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            });
+            document.body.appendChild(btn);
+
+            let shown = false;
+            const update = () => {
+                const show = window.scrollY > window.innerHeight * 0.8;
+                if (show === shown) return;
+                shown = show;
+                btn.classList.toggle('opacity-0', !show);
+                btn.classList.toggle('translate-y-3', !show);
+                btn.classList.toggle('pointer-events-none', !show);
+                btn.tabIndex = show ? 0 : -1;
+            };
+            btn.tabIndex = -1;
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        }
+
         // toastTimeout already declared
         toastTimeout = null;
         function showToast(msg) {
@@ -2099,6 +2139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Link cũ /custom-order.html được thay bằng #dat-lam-rieng
         if (location.hash === '#dat-lam-rieng') openCustomOrderModal();
     }
+    if (typeof initBackToTop === 'function') initBackToTop();
     renderCart();
     if (typeof populateRoomSelector === 'function') {
         populateRoomSelector();
