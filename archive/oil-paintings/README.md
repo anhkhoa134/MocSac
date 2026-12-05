@@ -10,7 +10,7 @@ Toàn bộ phần tranh sơn dầu được gỡ khỏi giao diện và cất �
 | Dữ liệu 28 tranh (mã `NAG-…`, giá, mô tả VI/EN) | `archive/oil-paintings/oil-paintings-data.js` (website **không** tải file này) |
 | Bản website đầy đủ ngay trước khi gỡ (có tranh, menu tranh, phòng ướm thử tranh) | git tag `archive/oil-paintings-2026-12-04` |
 | Tài liệu gốc: bảng giá 38 tranh, catalogue PDF 22 trang, kế hoạch bán tranh | Google Drive: `Mộc Sắc - Grok Bot/99 Lưu trữ/05 Tranh sơn dầu` |
-| Giá 28 tranh | Google Sheet "Mộc Sắc – Bảng giá chính thức theo mã sản phẩm", cột "Trên web" = `Lưu trữ` |
+| Giá 28 tranh | Google Sheet "Saigon Cozy Corner – Bảng giá chính thức theo mã sản phẩm", cột "Trên web" = `Lưu trữ` |
 
 ## Còn để nguyên trong code (không hiện ra, để dễ khôi phục)
 
