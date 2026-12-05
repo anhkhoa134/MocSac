@@ -1870,7 +1870,6 @@ function saveCurrencyToStorage() {
                         </div>
                         <div class="pt-4 sm:pt-6 border-t border-white/10 text-[11px] sm:text-xs text-stone-400 space-y-1.5">
                             <div><span data-i18n="coHotlineLabel">${t('coHotlineLabel')}</span> <a href="https://zalo.me/09098882026" target="_blank" rel="noopener" class="text-white font-bold text-xs sm:text-sm hover:text-ochre">0909 888 2026</a></div>
-                            <div>Email: <a href="mailto:contact@mocvasac.vn" class="text-white font-bold hover:text-ochre">contact@mocvasac.vn</a></div>
                         </div>
                     </div>
 
