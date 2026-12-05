@@ -19,7 +19,7 @@ Website tĩnh của **Saigon Cozy Corner** – đồ len móc, búp bê vải v�
 
 ## Nguồn dữ liệu
 
-- **Ảnh sản phẩm:** Google Drive `Mộc Sắc - Grok Bot/04 Sản phẩm & Hình ảnh`. Mã ảnh (LEN-xx, BV-xx…) theo tên file.
+- **Ảnh sản phẩm:** Google Drive `Saigon Cozy Corner - Grok Bot/04 Sản phẩm & Hình ảnh`. Mã ảnh (LEN-xx, BV-xx…) theo tên file.
   Thư mục `05 Ảnh tham khảo (không đăng bán)` là ảnh của shop khác – **không** đưa lên website.
 - **Giá:** Google Sheet "Saigon Cozy Corner – Bảng giá chính thức theo mã sản phẩm" là nguồn giá duy nhất.
   Cột "Mã SP (web)" khớp với `id` trong `js/products-data.js`. Giá đang ở trạng thái "Chờ chốt"; khi chốt giá mới, cập nhật `priceVND` tương ứng.
