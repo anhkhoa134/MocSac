@@ -50,7 +50,7 @@ function saveCurrencyToStorage() {
         const i18n = {
             vi: {
                 managePhotosBtn: "Ảnh thật",
-                brandTagline: "Mộc mạc trong tâm hồn, rực rỡ trong nghệ thuật",
+                brandTagline: "Góc nhỏ ấm áp, làm bằng tay giữa lòng Sài Gòn",
                 navAll: "Bộ Sưu Tập",
                 navCraftStudio: "Phối Màu Đồ Len",
                 navRoomStudio: "Ướm Thử Tranh",
@@ -156,7 +156,7 @@ function saveCurrencyToStorage() {
             },
             en: {
                 managePhotosBtn: "Upload Photos",
-                brandTagline: "Rustic in soul, vibrant in art",
+                brandTagline: "A cozy little corner, handmade in Saigon",
                 navAll: "Collection",
                 navCraftStudio: "Customize Crochet",
                 navRoomStudio: "Room Wall Preview",
