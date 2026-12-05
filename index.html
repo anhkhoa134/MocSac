@@ -488,7 +488,7 @@
                     Tự Tay Phối Màu Món Đồ Len Của Bạn
                 </h2>
                 <p class="text-stone-600 text-xs sm:text-sm leading-relaxed" data-i18n="craftSectionDesc">
-                    Chọn mẫu, đổi màu len từng phần, đính phụ kiện hoặc ảnh bé cưng, thêu tên riêng – xem trước ngay bên dưới rồi chốt mẫu vào giỏ.
+                    Chọn một trong 3 mẫu signature của xưởng, đổi màu len từng phần, đính phụ kiện hoặc ảnh bé cưng, thêu tên riêng – xem trước ngay bên dưới rồi chốt mẫu vào giỏ.
                 </p>
             </div>
             <span class="text-[10px] sm:text-xs text-stone-400 font-mono shrink-0" data-i18n="craftSectionSteps">6 BƯỚC PHỐI MÀU</span>
@@ -550,13 +550,9 @@
                                 1. Chọn Mẫu Đồ Len Bạn Thích
                             </label>
                             <select id="craftBaseSelect" onchange="onCraftBaseChange(this.value)" class="w-full px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl bg-linen border border-stone-300 text-xs sm:text-sm font-bold text-slateart focus:outline-none focus:border-terracotta">
-                                <option value="HM-BAG-SAKURA-04" selected>Túi Xách Len Đen Thêu Nổi Nhành Hoa Đào</option>
-                                <option value="HM-DOLL-ROSE-01">Búp Bê Vải Linen Tóc Len Hồng Đính Hoa Hồng</option>
-                                <option value="HM-BAG-OCEAN-02">Túi Len Móc Đại Dương Hồng Ombre San Hô</option>
-                                <option value="HM-BAG-SUNFLOWER-03">Túi Len Móc Hoa Hướng Dương Rực Rỡ Nền Nâu</option>
-                                <option value="HM-BAG-FUCHSIA-05">Túi Len Đan Ô Cờ Hồng Cánh Sen Đính Nơ</option>
-                                <option value="HM-POUCH-CAT-06">Ví Vải Khâu Tay Mèo Cam Bụng Bự</option>
-                                <option value="HM-POUCH-CALICO-07">Túi Đeo Chéo Vải Linen Khâu Tay Mèo Tam Thể</option>
+                                <option value="HM-BAG-SAKURA-04" selected>Túi Xách Len Đen Thêu Nổi Nhành Hoa Đào Xuân</option>
+                                <option value="HM-DOLL-CURLY-SET-08">Bộ Hai Búp Bê Vải Tóc Xoăn Váy Ren</option>
+                                <option value="HM-SET-YELLOW-07">Set Nón Rộng Vành & Túi Len Móc Vàng Nắng Mai Điểm Hoa Hồng</option>
                             </select>
                         </div>
 
@@ -1234,7 +1230,7 @@
                                         <button onclick="event.stopPropagation(); openRoomPreviewModal('${p.id}')" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-ochre text-slateart font-bold text-[11px] sm:text-xs shadow-lg hover:bg-amber-400 transition-colors flex items-center gap-1">
                                             <i class="fa-solid fa-couch"></i> <span class="hidden sm:inline">Thử tường</span>
                                         </button>
-                                    ` : `
+                                    ` : !isCraftSignature(p.id) ? '' : `
                                         <button onclick="event.stopPropagation(); openHandmadeCustomizer('${p.id}')" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-blossom text-white font-bold text-[11px] sm:text-xs shadow-lg hover:bg-pink-600 transition-colors flex items-center gap-1">
                                             <i class="fa-solid fa-wand-magic-sparkles"></i> <span class="hidden sm:inline">Phối màu</span>
                                         </button>

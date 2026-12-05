@@ -122,7 +122,7 @@ function saveCurrencyToStorage() {
                 craftModalTitle: "Xưởng Tự Phối Màu & Thiết Kế Đồ Len Handmade",
                 craftSectionBadge: "🧶 Xưởng Đồ Len",
                 craftSectionTitle: "Tự Tay Phối Màu Món Đồ Len Của Bạn",
-                craftSectionDesc: "Chọn mẫu, đổi màu len từng phần, đính phụ kiện hoặc ảnh bé cưng, thêu tên riêng – xem trước ngay bên dưới rồi chốt mẫu vào giỏ.",
+                craftSectionDesc: "Chọn một trong 3 mẫu signature của xưởng, đổi màu len từng phần, đính phụ kiện hoặc ảnh bé cưng, thêu tên riêng – xem trước ngay bên dưới rồi chốt mẫu vào giỏ.",
                 craftSectionSteps: "6 BƯỚC PHỐI MÀU",
                 craftBgLabel: "Đổi nền:",
                 phoneScaleLabel: "So sánh kích cỡ",
@@ -228,7 +228,7 @@ function saveCurrencyToStorage() {
                 craftModalTitle: "3D Handmade Crochet Customizer Studio",
                 craftSectionBadge: "🧶 Crochet Studio",
                 craftSectionTitle: "Design Your Own Crochet Piece",
-                craftSectionDesc: "Pick a style, recolor each part, add charms or your pet's photo, embroider a name – preview it live below, then add it to your bag.",
+                craftSectionDesc: "Pick one of our 3 signature pieces, recolor each part, add charms or your pet's photo, embroider a name – preview it live below, then add it to your bag.",
                 craftSectionSteps: "6 STEPS TO YOUR PIECE",
                 craftBgLabel: "Backdrop:",
                 phoneScaleLabel: "Size Comparison",
@@ -433,7 +433,7 @@ function saveCurrencyToStorage() {
                                         <span class="hidden sm:inline">${currentLang === 'vi' ? 'Ướm thử lên tường' : 'Try on Wall'}</span>
                                         <span class="sm:hidden">${currentLang === 'vi' ? 'Thử tường' : 'Preview'}</span>
                                     </button>
-                                ` : `
+                                ` : !isCraftSignature(p.id) ? '' : `
                                     <button onclick="event.stopPropagation(); openHandmadeCustomizer('${p.id}')" class="absolute bottom-2 right-2 sm:bottom-3.5 sm:right-3.5 px-2 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-blossom text-white text-[10px] sm:text-xs font-extrabold shadow-md hover:bg-pink-600 transition-all flex items-center gap-1">
                                         <i class="fa-solid fa-sliders"></i>
                                         <span class="hidden sm:inline">${currentLang === 'vi' ? 'Phối màu & Size' : 'Customize'}</span>
@@ -521,7 +521,7 @@ function saveCurrencyToStorage() {
                 };
             } else {
                 roomBtn.classList.add('hidden');
-                craftBtn.classList.remove('hidden');
+                craftBtn.classList.toggle('hidden', !isCraftSignature(p.id));
                 craftBtn.onclick = () => {
                     closeProductModal();
                     openHandmadeCustomizer(p.id);
@@ -654,6 +654,16 @@ function saveCurrencyToStorage() {
         ];
 
         // patch = [x, y, r] vị trí đính ảnh thú cưng (pixel trên ảnh gốc 800x800)
+        // Chỉ các mẫu signature mới có xưởng phối màu (nút "Phối màu", danh sách mẫu ở bước 1).
+        // craftPhotoBases vẫn giữ dữ liệu vùng màu của mọi sản phẩm để bật lại khi cần.
+        const craftSignatureIds = ['HM-BAG-SAKURA-04', 'HM-DOLL-CURLY-SET-08', 'HM-SET-YELLOW-07'];
+        function isCraftSignature(productId) {
+            return craftSignatureIds.includes(productId);
+        }
+        function getCraftSignatureProducts() {
+            return craftSignatureIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+        }
+
         const craftPhotoBases = {
             'HM-BAG-SAKURA-04': {
                 photo: 'img/products/len-12-tui-hoa-dao.jpg', mask: 'img/masks/len-12-tui-hoa-dao.png', patch: [150, 230, 62],
@@ -960,7 +970,7 @@ function saveCurrencyToStorage() {
         function populateCraftBaseSelector(targetId) {
             const select = document.getElementById('craftBaseSelect');
             if (!select) return;
-            const hmProducts = products.filter(p => p.category === 'handmade');
+            const hmProducts = getCraftSignatureProducts();
             const activeId = targetId || craftState.baseProductId || (hmProducts[0] ? hmProducts[0].id : '');
             select.innerHTML = hmProducts.map(p => {
                 const title = currentLang === 'vi' ? p.title_vi : p.title_en;
@@ -987,7 +997,7 @@ function saveCurrencyToStorage() {
         }
 
         function setupCraftStudio(productId) {
-            const hmProducts = products.filter(p => p.category === 'handmade');
+            const hmProducts = getCraftSignatureProducts();
             const target = hmProducts.find(p => p.id === productId) || hmProducts[0];
             if (!target) return false;
 
